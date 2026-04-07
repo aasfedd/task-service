@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2026-03-31-create-sequence_task_id
+      author: Daniil Chernyshov
+      changes:
+        - createSequence:
+            sequenceName: seq_task_id
+            dataType: bigint

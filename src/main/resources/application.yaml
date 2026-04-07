@@ -1,0 +1,38 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ${APPLICATION_NAME:task-service}
+    schema: ${APPLICATION_SCHEMA:task_service}
+    database:
+      host: ${DATABASE_HOST:localhost}
+
+  r2dbc:
+    url: ${DB_URL_R2DBC:r2dbc:postgresql://${spring.application.database.host}:5432/task}
+    username: ${DB_LOGIN:taskuser}
+    password: ${DB_PASSWORD:task_password}
+    pool:
+      max-size: ${DATASOURCE_POOL_MAX_SIZE:10}
+      max-idle: ${DATASOURCE_POOL_MIN_IDLE:1}
+      initial-size: 2
+    properties:
+      schema: ${spring.application.schema}
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    user: ${DB_LOGIN:taskuser}
+    password: ${DB_PASSWORD:task_password}
+    url: ${DB_URL_JDBC:jdbc:postgresql://${spring.application.database.host}:5432/task?currentSchema=${spring.application.schema}}
+    default-schema: ${spring.application.schema}
+    drop-first: false
+    clear-checksums: false
+
+logging:
+  pattern:
+    level: "[request_id=%X{traceId}, spanId=%X{spanId}] %p"
+  level:
+    root: INFO
+    liquibase: INFO
+    org.liquibase: INFO

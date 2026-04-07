@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2026-03-31-create-enum-task-status
+      author: Daniil Chernyshov
+      changes:
+        - sql:
+            dbms: postgresql
+            sql: CREATE TYPE task_status AS ENUM ('NEW', 'IN_PROGRESS', 'DONE', 'CANCELLED')
